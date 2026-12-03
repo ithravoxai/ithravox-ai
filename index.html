@@ -846,6 +846,9 @@ footer {
 .price-includes li { font-size: 0.85rem; color: var(--ink-mid); line-height: 1.5; display: flex; gap: 9px; }
 .price-includes li::before { content: "\2713"; color: var(--gold); font-weight: 700; flex-shrink: 0; }
 .price-save { font-size: 0.82rem; color: var(--gold); font-weight: 700; border-top: 1px solid var(--border); padding-top: 14px; margin-top: auto; }
+.btn-order { display: block; width: 100%; margin-top: 16px; padding: 13px; background: var(--gold); color: #0a0806; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border: none; border-radius: var(--radius); cursor: pointer; transition: background 0.2s, transform 0.1s; }
+.btn-order:hover { background: var(--gold-lt); }
+.btn-order:active { transform: scale(0.98); }
 .price-note { margin-top: 32px; font-size: 0.85rem; color: var(--ink-mid); border-top: 1px solid var(--border); padding-top: 20px; line-height: 1.7; }
 .price-note strong { color: var(--gold); }
 </style>
@@ -1023,6 +1026,7 @@ footer {
         <li>Small website</li>
         </ul>
         <div class="price-save">Launch special — our local introductory rate.</div>
+        <button type="button" class="btn-order" data-pack="Starter" data-price="₹7,000">Order this pack</button>
       </div>
       <div class="price-card">
         <h3>WhatsApp Business Pack</h3>
@@ -1035,6 +1039,7 @@ footer {
         <li>Customer Support Agent</li>
         </ul>
         <div class="price-save">You save ₹5,000 (worth ₹16,500).</div>
+        <button type="button" class="btn-order" data-pack="WhatsApp Business Pack" data-price="₹11,500">Order this pack</button>
       </div>
       <div class="price-card">
         <h3>Sales &amp; Leads Pack</h3>
@@ -1048,6 +1053,7 @@ footer {
         <li>Appointment Booking Agent</li>
         </ul>
         <div class="price-save">You save ₹6,000 (worth ₹19,000).</div>
+        <button type="button" class="btn-order" data-pack="Sales &amp; Leads Pack" data-price="₹13,000">Order this pack</button>
       </div>
       <div class="price-card">
         <h3>Content &amp; Creator Pack</h3>
@@ -1060,6 +1066,7 @@ footer {
         <li>Reality Checker</li>
         </ul>
         <div class="price-save">You save ₹5,000 (worth ₹16,500).</div>
+        <button type="button" class="btn-order" data-pack="Content &amp; Creator Pack" data-price="₹11,500">Order this pack</button>
       </div>
       <div class="price-card">
         <h3>Business Automation Pack</h3>
@@ -1072,6 +1079,7 @@ footer {
         <li>Weekly CEO Review</li>
         </ul>
         <div class="price-save">You save ₹5,000 (worth ₹16,000).</div>
+        <button type="button" class="btn-order" data-pack="Business Automation Pack" data-price="₹11,000">Order this pack</button>
       </div>
       <div class="price-card">
         <h3>Complete AI Setup</h3>
@@ -1091,6 +1099,7 @@ footer {
         <li>Email &amp; Daily-Work Automation</li>
         </ul>
         <div class="price-save">You save ₹14,000 (worth ₹48,000).</div>
+        <button type="button" class="btn-order" data-pack="Complete AI Setup" data-price="₹34,000">Order this pack</button>
       </div>
     </div>
     <p class="price-note"><strong>How payment works:</strong> 50% advance to start, balance on delivery. Monthly care ₹2,000/month is optional on any pack — only if you want it. Running costs (WhatsApp, AI tools, phone) are billed at actuals. <strong>Free audit first</strong> — it confirms exactly what your business needs; if you need less, you pay less.</p>
@@ -1278,6 +1287,27 @@ footer {
     window.location.href = mailto;
     formSuccess.classList.add("show");
     form.querySelectorAll("input").forEach(function (f) { f.value = ""; });
+  });
+
+  /* ---- pack order buttons ---- */
+  document.querySelectorAll(".btn-order").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pack = btn.getAttribute("data-pack");
+      var price = btn.getAttribute("data-price");
+      var body =
+        "I want to order this pack:\n" +
+        "Pack: " + pack + "\n" +
+        "Price: " + price + " (one-time)\n\n" +
+        "My business name: \n" +
+        "My city: \n" +
+        "My WhatsApp number: \n\n" +
+        "50% advance to start, balance on delivery.";
+      var mailto =
+        "mailto:ithravoxstudios@gmail.com" +
+        "?subject=" + encodeURIComponent("Order: " + pack + " — " + price) +
+        "&body=" + encodeURIComponent(body);
+      window.location.href = mailto;
+    });
   });
 
   /* ---- chatbot ---- */
